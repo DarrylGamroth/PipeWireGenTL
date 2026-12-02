@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RegisterDescription xmlns="http://www.genicam.org/GenApi/Version_1_1"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.genicam.org/GenApi/Version_1_1 http://www.genicam.org/GenApi/GenApiSchema_Version_1_1.xsd"
+    ModelName="pipewire_stream_module" VendorName="PipeWireGenTL"
+    ToolTip="PipeWire GenTL data stream module" StandardNameSpace="None"
+    SchemaMajorVersion="1" SchemaMinorVersion="1" SchemaSubMinorVersion="0"
+    MajorVersion="0" MinorVersion="1" SubMinorVersion="0"
+    ProductGuid="CF90BC1C-03BD-4373-8694-05E9D4D3BA50"
+    VersionGuid="58311F0B-585E-42BC-88FF-E053C97AAEF7">
+  <Category Name="Root" NameSpace="Standard">
+    <ToolTip>Root of the GenTL Data Stream module feature tree.</ToolTip>
+    <Visibility>Beginner</Visibility><ImposedAccessMode>RO</ImposedAccessMode>
+    <pFeature>StreamInformation</pFeature><pFeature>BufferHandlingControl</pFeature>
+  </Category>
+  <Category Name="StreamInformation" NameSpace="Standard">
+    <ToolTip>Contains information about this GenTL Data Stream module.</ToolTip>
+    <Visibility>Expert</Visibility><ImposedAccessMode>RO</ImposedAccessMode>
+    <pFeature>StreamID</pFeature><pFeature>StreamType</pFeature>
+  </Category>
+  <String Name="StreamID" NameSpace="Standard"><ToolTip>Device-wide identifier of this Data Stream module.</ToolTip><Visibility>Expert</Visibility><pValue>StreamIDReg</pValue></String>
+  <Enumeration Name="StreamType" NameSpace="Standard">
+    <ToolTip>Transport layer type of this Data Stream module.</ToolTip>
+    <Visibility>Expert</Visibility>
+    <ImposedAccessMode>RO</ImposedAccessMode><EnumEntry Name="Custom" NameSpace="Standard"><Value>1</Value></EnumEntry><pValue>StreamTypeReg</pValue>
+  </Enumeration>
+  <Category Name="BufferHandlingControl" NameSpace="Standard">
+    <ToolTip>Contains buffer handling state and controls for this Data Stream.</ToolTip>
+    <Visibility>Beginner</Visibility><ImposedAccessMode>RO</ImposedAccessMode>
+    <pFeature>StreamAnnouncedBufferCount</pFeature><pFeature>StreamBufferHandlingMode</pFeature>
+    <pFeature>StreamAnnounceBufferMinimum</pFeature><pFeature>StreamDeliveredFrameCount</pFeature>
+    <pFeature>StreamLostFrameCount</pFeature><pFeature>StreamInputBufferCount</pFeature>
+    <pFeature>StreamOutputBufferCount</pFeature><pFeature>StreamStartedFrameCount</pFeature>
+    <pFeature>PayloadSize</pFeature><pFeature>StreamIsGrabbing</pFeature>
+    <pFeature>StreamChunkCountMaximum</pFeature><pFeature>StreamBufferAlignment</pFeature>
+  </Category>
+  <Integer Name="StreamAnnouncedBufferCount" NameSpace="Standard"><ToolTip>Number of buffers currently announced to this Data Stream.</ToolTip><Visibility>Expert</Visibility><pValue>StreamAnnouncedBufferCountReg</pValue></Integer>
+  <Enumeration Name="StreamBufferHandlingMode" NameSpace="Standard">
+    <ToolTip>Buffer handling mode used by this Data Stream.</ToolTip>
+    <Visibility>Beginner</Visibility>
+    <ImposedAccessMode>RW</ImposedAccessMode><EnumEntry Name="OldestFirst" NameSpace="Standard"><Value>0</Value></EnumEntry><pValue>StreamBufferHandlingModeReg</pValue>
+  </Enumeration>
+  <Integer Name="StreamAnnounceBufferMinimum" NameSpace="Standard"><ToolTip>Minimum number of announced buffers required for acquisition.</ToolTip><Visibility>Expert</Visibility><pValue>StreamAnnounceBufferMinimumReg</pValue></Integer>
+  <Integer Name="StreamDeliveredFrameCount" NameSpace="Standard"><ToolTip>Number of frames delivered since the most recent acquisition start.</ToolTip><Visibility>Expert</Visibility><pValue>StreamDeliveredFrameCountReg</pValue></Integer>
+  <Integer Name="StreamLostFrameCount" NameSpace="Standard"><ToolTip>Number of frames lost because no input buffer was available.</ToolTip><Visibility>Expert</Visibility><pValue>StreamLostFrameCountReg</pValue></Integer>
+  <Integer Name="StreamInputBufferCount" NameSpace="Standard"><ToolTip>Number of input buffers, including any buffer currently being filled.</ToolTip><Visibility>Expert</Visibility><pValue>StreamInputBufferCountReg</pValue></Integer>
+  <Integer Name="StreamOutputBufferCount" NameSpace="Standard"><ToolTip>Number of buffers awaiting delivery to the GenTL Consumer.</ToolTip><Visibility>Expert</Visibility><pValue>StreamOutputBufferCountReg</pValue></Integer>
+  <Integer Name="StreamStartedFrameCount" NameSpace="Standard"><ToolTip>Number of frames started by the acquisition engine.</ToolTip><Visibility>Expert</Visibility><pValue>StreamStartedFrameCountReg</pValue></Integer>
+  <Integer Name="PayloadSize" NameSpace="Standard"><ToolTip>Expected payload size in bytes.</ToolTip><Visibility>Expert</Visibility><pValue>PayloadSizeReg</pValue><Unit>Byte</Unit></Integer>
+  <Boolean Name="StreamIsGrabbing" NameSpace="Standard"><ToolTip>Indicates whether the acquisition engine is running.</ToolTip><Visibility>Expert</Visibility><pValue>StreamIsGrabbingReg</pValue><OnValue>1</OnValue><OffValue>0</OffValue></Boolean>
+  <Integer Name="StreamChunkCountMaximum" NameSpace="Standard"><ToolTip>Maximum number of chunks expected in a delivered buffer.</ToolTip><Visibility>Expert</Visibility><pValue>StreamChunkCountMaximumReg</pValue></Integer>
+  <Integer Name="StreamBufferAlignment" NameSpace="Standard"><ToolTip>Required alignment in bytes for announced buffers.</ToolTip><Visibility>Expert</Visibility><pValue>StreamBufferAlignmentReg</pValue><Unit>Byte</Unit></Integer>
+  <Port Name="StreamPort" NameSpace="Standard"><Visibility>Invisible</Visibility><ImposedAccessMode>RW</ImposedAccessMode></Port>
+  <StringReg Name="StreamIDReg" NameSpace="Custom"><Address>0x0000</Address><Length>128</Length><AccessMode>RO</AccessMode><pPort>StreamPort</pPort></StringReg>
+  <IntReg Name="StreamTypeReg" NameSpace="Custom"><Address>0x0080</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>StreamPort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <IntReg Name="StreamAnnouncedBufferCountReg" NameSpace="Custom"><Address>0x0088</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>StreamPort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <IntReg Name="StreamBufferHandlingModeReg" NameSpace="Custom"><Address>0x0090</Address><Length>8</Length><AccessMode>RW</AccessMode><pPort>StreamPort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <IntReg Name="StreamAnnounceBufferMinimumReg" NameSpace="Custom"><Address>0x0098</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>StreamPort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <IntReg Name="StreamDeliveredFrameCountReg" NameSpace="Custom"><Address>0x00a0</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>StreamPort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <IntReg Name="StreamLostFrameCountReg" NameSpace="Custom"><Address>0x00a8</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>StreamPort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <IntReg Name="StreamInputBufferCountReg" NameSpace="Custom"><Address>0x00b0</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>StreamPort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <IntReg Name="StreamOutputBufferCountReg" NameSpace="Custom"><Address>0x00b8</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>StreamPort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <IntReg Name="StreamStartedFrameCountReg" NameSpace="Custom"><Address>0x00c0</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>StreamPort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <IntReg Name="PayloadSizeReg" NameSpace="Custom"><Address>0x00c8</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>StreamPort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <IntReg Name="StreamIsGrabbingReg" NameSpace="Custom"><Address>0x00d0</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>StreamPort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <IntReg Name="StreamChunkCountMaximumReg" NameSpace="Custom"><Address>0x00d8</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>StreamPort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <IntReg Name="StreamBufferAlignmentReg" NameSpace="Custom"><Address>0x00e0</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>StreamPort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+</RegisterDescription>

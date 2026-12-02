@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RegisterDescription xmlns="http://www.genicam.org/GenApi/Version_1_1"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.genicam.org/GenApi/Version_1_1 http://www.genicam.org/GenApi/GenApiSchema_Version_1_1.xsd"
+    ModelName="pipewire_interface" VendorName="PipeWireGenTL"
+    ToolTip="PipeWire GenTL interface module" StandardNameSpace="None"
+    SchemaMajorVersion="1" SchemaMinorVersion="1" SchemaSubMinorVersion="0"
+    MajorVersion="0" MinorVersion="1" SubMinorVersion="0"
+    ProductGuid="434E0AC2-3384-47C1-B3E3-B9951E09C618"
+    VersionGuid="0B9C93F8-7731-4400-9533-E0FEBA9B8785">
+  <Category Name="Root" NameSpace="Standard">
+    <ToolTip>Root of the GenTL Interface module feature tree.</ToolTip>
+    <Visibility>Beginner</Visibility><ImposedAccessMode>RO</ImposedAccessMode>
+    <pFeature>InterfaceInformation</pFeature><pFeature>DeviceEnumeration</pFeature>
+  </Category>
+  <Category Name="InterfaceInformation" NameSpace="Standard">
+    <ToolTip>Contains information about this GenTL Interface module.</ToolTip>
+    <Visibility>Expert</Visibility><ImposedAccessMode>RO</ImposedAccessMode>
+    <pFeature>InterfaceID</pFeature><pFeature>InterfaceDisplayName</pFeature>
+    <pFeature>InterfaceType</pFeature><pFeature>InterfaceTLVersionMajor</pFeature><pFeature>InterfaceTLVersionMinor</pFeature>
+  </Category>
+  <String Name="InterfaceID" NameSpace="Standard"><ToolTip>Producer-wide identifier of this Interface module.</ToolTip><Visibility>Expert</Visibility><pValue>InterfaceIDReg</pValue></String>
+  <String Name="InterfaceDisplayName" NameSpace="Standard"><ToolTip>User-readable name of this Interface module.</ToolTip><Visibility>Expert</Visibility><pValue>InterfaceDisplayNameReg</pValue></String>
+  <Enumeration Name="InterfaceType" NameSpace="Standard">
+    <ToolTip>Transport layer type of this Interface module.</ToolTip>
+    <Visibility>Expert</Visibility>
+    <ImposedAccessMode>RO</ImposedAccessMode><EnumEntry Name="Custom" NameSpace="Standard"><Value>1</Value></EnumEntry><pValue>InterfaceTypeReg</pValue>
+  </Enumeration>
+  <Integer Name="InterfaceTLVersionMajor" NameSpace="Standard"><ToolTip>Major GenTL specification version implemented by this interface.</ToolTip><Visibility>Expert</Visibility><pValue>InterfaceTLVersionMajorReg</pValue></Integer>
+  <Integer Name="InterfaceTLVersionMinor" NameSpace="Standard"><ToolTip>Minor GenTL specification version implemented by this interface.</ToolTip><Visibility>Expert</Visibility><pValue>InterfaceTLVersionMinorReg</pValue></Integer>
+  <Category Name="DeviceEnumeration" NameSpace="Standard">
+    <ToolTip>Contains controls for enumerating GenTL Device modules.</ToolTip>
+    <Visibility>Expert</Visibility><ImposedAccessMode>RO</ImposedAccessMode>
+    <pFeature>DeviceUpdateList</pFeature><pFeature>DeviceSelector</pFeature><pFeature>DeviceID</pFeature>
+    <pFeature>DeviceVendorName</pFeature><pFeature>DeviceModelName</pFeature><pFeature>DeviceAccessStatus</pFeature>
+    <pFeature>DeviceSerialNumber</pFeature><pFeature>DeviceTLVersionMajor</pFeature><pFeature>DeviceTLVersionMinor</pFeature>
+  </Category>
+  <Command Name="DeviceUpdateList" NameSpace="Standard"><ToolTip>Updates the internal list of GenTL Device modules.</ToolTip><Visibility>Expert</Visibility><pValue>DeviceUpdateListReg</pValue><CommandValue>1</CommandValue></Command>
+  <Integer Name="DeviceSelector" NameSpace="Standard">
+    <ToolTip>Selects a device from the current interface device list.</ToolTip>
+    <Visibility>Expert</Visibility>
+    <pValue>DeviceSelectorReg</pValue><Min>0</Min><pMax>DeviceSelectorMaximum</pMax><Inc>1</Inc>
+    <pSelected>DeviceID</pSelected><pSelected>DeviceVendorName</pSelected><pSelected>DeviceModelName</pSelected>
+    <pSelected>DeviceAccessStatus</pSelected><pSelected>DeviceSerialNumber</pSelected>
+    <pSelected>DeviceTLVersionMajor</pSelected><pSelected>DeviceTLVersionMinor</pSelected>
+  </Integer>
+  <Integer Name="DeviceSelectorMaximum" NameSpace="Custom"><ToolTip>Largest valid DeviceSelector value.</ToolTip><Visibility>Invisible</Visibility><pValue>DeviceSelectorMaximumReg</pValue></Integer>
+  <String Name="DeviceID" NameSpace="Standard"><ToolTip>Interface-wide identifier of the selected device.</ToolTip><Visibility>Expert</Visibility><pValue>DeviceIDReg</pValue></String>
+  <String Name="DeviceVendorName" NameSpace="Standard"><ToolTip>Vendor name reported for the selected device.</ToolTip><Visibility>Expert</Visibility><pValue>DeviceVendorNameReg</pValue></String>
+  <String Name="DeviceModelName" NameSpace="Standard"><ToolTip>Model name reported for the selected device.</ToolTip><Visibility>Expert</Visibility><pValue>DeviceModelNameReg</pValue></String>
+  <Enumeration Name="DeviceAccessStatus" NameSpace="Standard">
+    <ToolTip>Access status captured during the most recent device-list update.</ToolTip>
+    <Visibility>Expert</Visibility>
+    <ImposedAccessMode>RO</ImposedAccessMode>
+    <EnumEntry Name="Unknown" NameSpace="Standard"><Value>0</Value></EnumEntry><EnumEntry Name="ReadWrite" NameSpace="Standard"><Value>1</Value></EnumEntry>
+    <EnumEntry Name="ReadOnly" NameSpace="Standard"><Value>2</Value></EnumEntry><EnumEntry Name="NoAccess" NameSpace="Standard"><Value>3</Value></EnumEntry>
+    <EnumEntry Name="Busy" NameSpace="Standard"><Value>4</Value></EnumEntry><EnumEntry Name="OpenReadWrite" NameSpace="Standard"><Value>5</Value></EnumEntry>
+    <EnumEntry Name="OpenReadOnly" NameSpace="Standard"><Value>6</Value></EnumEntry><pValue>DeviceAccessStatusReg</pValue>
+  </Enumeration>
+  <String Name="DeviceSerialNumber" NameSpace="Standard"><ToolTip>Serial number reported for the selected device.</ToolTip><Visibility>Expert</Visibility><pValue>DeviceSerialNumberReg</pValue></String>
+  <Integer Name="DeviceTLVersionMajor" NameSpace="Standard"><ToolTip>Major transport layer specification version implemented by the selected device.</ToolTip><Visibility>Expert</Visibility><pValue>DeviceTLVersionMajorReg</pValue></Integer>
+  <Integer Name="DeviceTLVersionMinor" NameSpace="Standard"><ToolTip>Minor transport layer specification version implemented by the selected device.</ToolTip><Visibility>Expert</Visibility><pValue>DeviceTLVersionMinorReg</pValue></Integer>
+  <Port Name="InterfacePort" NameSpace="Standard"><Visibility>Invisible</Visibility><ImposedAccessMode>RW</ImposedAccessMode></Port>
+  <StringReg Name="InterfaceIDReg" NameSpace="Custom"><Address>0x0000</Address><Length>128</Length><AccessMode>RO</AccessMode><pPort>InterfacePort</pPort></StringReg>
+  <StringReg Name="InterfaceDisplayNameReg" NameSpace="Custom"><Address>0x0080</Address><Length>128</Length><AccessMode>RO</AccessMode><pPort>InterfacePort</pPort></StringReg>
+  <IntReg Name="InterfaceTypeReg" NameSpace="Custom"><Address>0x0100</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>InterfacePort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <IntReg Name="InterfaceTLVersionMajorReg" NameSpace="Custom"><Address>0x0108</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>InterfacePort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <IntReg Name="InterfaceTLVersionMinorReg" NameSpace="Custom"><Address>0x0110</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>InterfacePort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <IntReg Name="DeviceUpdateListReg" NameSpace="Custom"><Address>0x0118</Address><Length>8</Length><AccessMode>WO</AccessMode><pPort>InterfacePort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <IntReg Name="DeviceSelectorReg" NameSpace="Custom"><Address>0x0120</Address><Length>8</Length><AccessMode>RW</AccessMode><pPort>InterfacePort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <IntReg Name="DeviceSelectorMaximumReg" NameSpace="Custom"><Address>0x0128</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>InterfacePort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <StringReg Name="DeviceIDReg" NameSpace="Custom"><Address>0x0130</Address><Length>128</Length><AccessMode>RO</AccessMode><pPort>InterfacePort</pPort></StringReg>
+  <StringReg Name="DeviceVendorNameReg" NameSpace="Custom"><Address>0x01b0</Address><Length>128</Length><AccessMode>RO</AccessMode><pPort>InterfacePort</pPort></StringReg>
+  <StringReg Name="DeviceModelNameReg" NameSpace="Custom"><Address>0x0230</Address><Length>128</Length><AccessMode>RO</AccessMode><pPort>InterfacePort</pPort></StringReg>
+  <IntReg Name="DeviceAccessStatusReg" NameSpace="Custom"><Address>0x02b0</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>InterfacePort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <StringReg Name="DeviceSerialNumberReg" NameSpace="Custom"><Address>0x02b8</Address><Length>128</Length><AccessMode>RO</AccessMode><pPort>InterfacePort</pPort></StringReg>
+  <IntReg Name="DeviceTLVersionMajorReg" NameSpace="Custom"><Address>0x0338</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>InterfacePort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <IntReg Name="DeviceTLVersionMinorReg" NameSpace="Custom"><Address>0x0340</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>InterfacePort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+</RegisterDescription>

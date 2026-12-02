@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RegisterDescription xmlns="http://www.genicam.org/GenApi/Version_1_1"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.genicam.org/GenApi/Version_1_1 http://www.genicam.org/GenApi/GenApiSchema_Version_1_1.xsd"
+    ModelName="pipewire_tl" VendorName="PipeWireGenTL"
+    ToolTip="PipeWire GenTL system module" StandardNameSpace="None"
+    SchemaMajorVersion="1" SchemaMinorVersion="1" SchemaSubMinorVersion="0"
+    MajorVersion="0" MinorVersion="1" SubMinorVersion="0"
+    ProductGuid="255D2DD9-42D1-420B-9EBF-122F2F95C52E"
+    VersionGuid="A1D49D3B-5C53-4685-8F80-26089BBB17D6">
+  <Category Name="Root" NameSpace="Standard">
+    <ToolTip>Root of the GenTL System module feature tree.</ToolTip>
+    <Visibility>Beginner</Visibility><ImposedAccessMode>RO</ImposedAccessMode>
+    <pFeature>SystemInformation</pFeature><pFeature>InterfaceEnumeration</pFeature>
+  </Category>
+  <Category Name="SystemInformation" NameSpace="Standard">
+    <ToolTip>Contains general information about the GenTL Producer.</ToolTip>
+    <Visibility>Beginner</Visibility><ImposedAccessMode>RO</ImposedAccessMode>
+    <pFeature>TLID</pFeature><pFeature>TLVendorName</pFeature><pFeature>TLModelName</pFeature>
+    <pFeature>TLVersion</pFeature><pFeature>TLFileName</pFeature><pFeature>TLDisplayName</pFeature>
+    <pFeature>TLPath</pFeature><pFeature>TLType</pFeature><pFeature>GenTLVersionMajor</pFeature>
+    <pFeature>GenTLVersionMinor</pFeature><pFeature>GenTLSFNCVersionMajor</pFeature>
+    <pFeature>GenTLSFNCVersionMinor</pFeature>
+  </Category>
+  <String Name="TLID" NameSpace="Standard"><ToolTip>Unique identifier of the GenTL Producer.</ToolTip><Visibility>Expert</Visibility><pValue>TLIDReg</pValue></String>
+  <String Name="TLVendorName" NameSpace="Standard"><ToolTip>Name of the GenTL Producer vendor.</ToolTip><Visibility>Beginner</Visibility><pValue>TLVendorNameReg</pValue></String>
+  <String Name="TLModelName" NameSpace="Standard"><ToolTip>Name of this GenTL Producer implementation.</ToolTip><Visibility>Beginner</Visibility><pValue>TLModelNameReg</pValue></String>
+  <String Name="TLVersion" NameSpace="Standard"><ToolTip>Vendor-specific version of the GenTL Producer.</ToolTip><Visibility>Beginner</Visibility><pValue>TLVersionReg</pValue></String>
+  <String Name="TLFileName" NameSpace="Standard"><ToolTip>Filename of the GenTL Producer CTI.</ToolTip><Visibility>Expert</Visibility><pValue>TLFileNameReg</pValue></String>
+  <String Name="TLDisplayName" NameSpace="Standard"><ToolTip>User-readable name of the GenTL Producer.</ToolTip><Visibility>Beginner</Visibility><pValue>TLDisplayNameReg</pValue></String>
+  <String Name="TLPath" NameSpace="Standard"><ToolTip>Full path to the GenTL Producer CTI.</ToolTip><Visibility>Expert</Visibility><pValue>TLPathReg</pValue></String>
+  <Enumeration Name="TLType" NameSpace="Standard">
+    <ToolTip>Transport layer type implemented by the GenTL Producer.</ToolTip>
+    <Visibility>Expert</Visibility>
+    <ImposedAccessMode>RO</ImposedAccessMode>
+    <EnumEntry Name="Custom" NameSpace="Standard"><Value>1</Value></EnumEntry>
+    <pValue>TLTypeReg</pValue>
+  </Enumeration>
+  <Integer Name="GenTLVersionMajor" NameSpace="Standard"><ToolTip>Major GenTL specification version implemented by the producer.</ToolTip><Visibility>Expert</Visibility><pValue>GenTLVersionMajorReg</pValue></Integer>
+  <Integer Name="GenTLVersionMinor" NameSpace="Standard"><ToolTip>Minor GenTL specification version implemented by the producer.</ToolTip><Visibility>Expert</Visibility><pValue>GenTLVersionMinorReg</pValue></Integer>
+  <Integer Name="GenTLSFNCVersionMajor" NameSpace="Standard"><ToolTip>Major GenTL SFNC version used by this module XML.</ToolTip><Visibility>Expert</Visibility><pValue>GenTLSFNCVersionMajorReg</pValue></Integer>
+  <Integer Name="GenTLSFNCVersionMinor" NameSpace="Standard"><ToolTip>Minor GenTL SFNC version used by this module XML.</ToolTip><Visibility>Expert</Visibility><pValue>GenTLSFNCVersionMinorReg</pValue></Integer>
+  <Category Name="InterfaceEnumeration" NameSpace="Standard">
+    <ToolTip>Contains controls for enumerating GenTL Interface modules.</ToolTip>
+    <Visibility>Beginner</Visibility><ImposedAccessMode>RO</ImposedAccessMode>
+    <pFeature>InterfaceUpdateList</pFeature><pFeature>InterfaceSelector</pFeature>
+    <pFeature>InterfaceID</pFeature><pFeature>InterfaceDisplayName</pFeature>
+  </Category>
+  <Command Name="InterfaceUpdateList" NameSpace="Standard">
+    <ToolTip>Updates the internal list of GenTL Interface modules.</ToolTip>
+    <Visibility>Beginner</Visibility>
+    <pValue>InterfaceUpdateListReg</pValue><CommandValue>1</CommandValue>
+  </Command>
+  <Integer Name="InterfaceSelector" NameSpace="Standard">
+    <ToolTip>Selects a GenTL Interface module.</ToolTip>
+    <Visibility>Beginner</Visibility>
+    <pValue>InterfaceSelectorReg</pValue><Min>0</Min><Max>0</Max><Inc>1</Inc>
+    <pSelected>InterfaceID</pSelected><pSelected>InterfaceDisplayName</pSelected>
+  </Integer>
+  <String Name="InterfaceID" NameSpace="Standard"><ToolTip>Producer-wide identifier of the selected Interface module.</ToolTip><Visibility>Beginner</Visibility><pValue>InterfaceIDReg</pValue></String>
+  <String Name="InterfaceDisplayName" NameSpace="Standard"><ToolTip>User-readable name of the selected Interface module.</ToolTip><Visibility>Beginner</Visibility><pValue>InterfaceDisplayNameReg</pValue></String>
+  <Port Name="TLPort" NameSpace="Standard"><Visibility>Invisible</Visibility><ImposedAccessMode>RW</ImposedAccessMode></Port>
+  <StringReg Name="TLIDReg" NameSpace="Custom"><Address>0x0000</Address><Length>128</Length><AccessMode>RO</AccessMode><pPort>TLPort</pPort></StringReg>
+  <StringReg Name="TLVendorNameReg" NameSpace="Custom"><Address>0x0080</Address><Length>64</Length><AccessMode>RO</AccessMode><pPort>TLPort</pPort></StringReg>
+  <StringReg Name="TLModelNameReg" NameSpace="Custom"><Address>0x00c0</Address><Length>64</Length><AccessMode>RO</AccessMode><pPort>TLPort</pPort></StringReg>
+  <StringReg Name="TLVersionReg" NameSpace="Custom"><Address>0x0100</Address><Length>32</Length><AccessMode>RO</AccessMode><pPort>TLPort</pPort></StringReg>
+  <StringReg Name="TLFileNameReg" NameSpace="Custom"><Address>0x0120</Address><Length>128</Length><AccessMode>RO</AccessMode><pPort>TLPort</pPort></StringReg>
+  <StringReg Name="TLDisplayNameReg" NameSpace="Custom"><Address>0x01a0</Address><Length>128</Length><AccessMode>RO</AccessMode><pPort>TLPort</pPort></StringReg>
+  <StringReg Name="TLPathReg" NameSpace="Custom"><Address>0x0220</Address><Length>512</Length><AccessMode>RO</AccessMode><pPort>TLPort</pPort></StringReg>
+  <IntReg Name="TLTypeReg" NameSpace="Custom"><Address>0x0420</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>TLPort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <IntReg Name="GenTLVersionMajorReg" NameSpace="Custom"><Address>0x0428</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>TLPort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <IntReg Name="GenTLVersionMinorReg" NameSpace="Custom"><Address>0x0430</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>TLPort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <IntReg Name="GenTLSFNCVersionMajorReg" NameSpace="Custom"><Address>0x0438</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>TLPort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <IntReg Name="GenTLSFNCVersionMinorReg" NameSpace="Custom"><Address>0x0440</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>TLPort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <IntReg Name="InterfaceUpdateListReg" NameSpace="Custom"><Address>0x0448</Address><Length>8</Length><AccessMode>WO</AccessMode><pPort>TLPort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <IntReg Name="InterfaceSelectorReg" NameSpace="Custom"><Address>0x0450</Address><Length>8</Length><AccessMode>RW</AccessMode><pPort>TLPort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <StringReg Name="InterfaceIDReg" NameSpace="Custom"><Address>0x0458</Address><Length>128</Length><AccessMode>RO</AccessMode><pPort>TLPort</pPort></StringReg>
+  <StringReg Name="InterfaceDisplayNameReg" NameSpace="Custom"><Address>0x04d8</Address><Length>128</Length><AccessMode>RO</AccessMode><pPort>TLPort</pPort></StringReg>
+</RegisterDescription>

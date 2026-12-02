@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RegisterDescription xmlns="http://www.genicam.org/GenApi/Version_1_1"
+    ModelName="PipeWireVirtualCamera" VendorName="PipeWireGenTL" StandardNameSpace="None"
+    SchemaMajorVersion="1" SchemaMinorVersion="1" SchemaSubMinorVersion="0"
+    MajorVersion="0" MinorVersion="1" SubMinorVersion="0"
+    ProductGuid="F11C6E06-BEF4-4AC1-AEF4-9493E096A189" VersionGuid="464CAA66-B5FC-45F7-A703-7FC35D3C69A9">
+  <Category Name="Root">
+    <pFeature>DeviceVendorName</pFeature>
+    <pFeature>DeviceModelName</pFeature>
+    <pFeature>DeviceSerialNumber</pFeature>
+    <pFeature>Width</pFeature>
+    <pFeature>Height</pFeature>
+    <pFeature>PixelFormat</pFeature>
+    <pFeature>PayloadSize</pFeature>
+    <pFeature>AcquisitionMode</pFeature>
+    <pFeature>ExposureTime</pFeature>
+    <pFeature>AcquisitionFrameRate</pFeature>
+    <pFeature>AcquisitionStart</pFeature>
+    <pFeature>AcquisitionStop</pFeature>
+  </Category>
+  <StringReg Name="DeviceVendorName" NameSpace="Standard">
+    <Address>0</Address><Length>64</Length><AccessMode>RO</AccessMode><pPort>Device</pPort>
+  </StringReg>
+  <StringReg Name="DeviceModelName" NameSpace="Standard">
+    <Address>64</Address><Length>64</Length><AccessMode>RO</AccessMode><pPort>Device</pPort>
+  </StringReg>
+  <StringReg Name="DeviceSerialNumber" NameSpace="Standard">
+    <Address>128</Address><Length>64</Length><AccessMode>RO</AccessMode><pPort>Device</pPort>
+  </StringReg>
+  <Integer Name="Width" NameSpace="Standard"><pValue>WidthReg</pValue></Integer>
+  <Integer Name="Height" NameSpace="Standard"><pValue>HeightReg</pValue></Integer>
+  <Integer Name="PayloadSize" NameSpace="Standard"><pValue>PayloadSizeReg</pValue></Integer>
+  <Enumeration Name="PixelFormat" NameSpace="Standard">
+    <EnumEntry Name="Mono16" NameSpace="Standard"><Value>17825799</Value></EnumEntry>
+    <pValue>PixelFormatReg</pValue>
+  </Enumeration>
+  <Enumeration Name="AcquisitionMode" NameSpace="Standard">
+    <EnumEntry Name="Continuous" NameSpace="Standard"><Value>2</Value></EnumEntry>
+    <pValue>AcquisitionModeReg</pValue>
+  </Enumeration>
+  <FloatReg Name="ExposureTime" NameSpace="Standard">
+    <pIsImplemented>TimingConfigured</pIsImplemented>
+    <Address>256</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>Device</pPort><Endianess>LittleEndian</Endianess><Unit>us</Unit>
+  </FloatReg>
+  <FloatReg Name="AcquisitionFrameRate" NameSpace="Standard">
+    <pIsImplemented>TimingConfigured</pIsImplemented>
+    <Address>264</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>Device</pPort><Endianess>LittleEndian</Endianess><Unit>Hz</Unit>
+  </FloatReg>
+  <Command Name="AcquisitionStart" NameSpace="Standard">
+    <pValue>AcquisitionStartReg</pValue><CommandValue>1</CommandValue>
+  </Command>
+  <Command Name="AcquisitionStop" NameSpace="Standard">
+    <pValue>AcquisitionStopReg</pValue><CommandValue>1</CommandValue>
+  </Command>
+  <Port Name="Device"/>
+  <IntReg Name="WidthReg">
+    <Address>192</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>Device</pPort><Sign>Unsigned</Sign><Endianess>LittleEndian</Endianess>
+  </IntReg>
+  <IntReg Name="HeightReg">
+    <Address>200</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>Device</pPort><Sign>Unsigned</Sign><Endianess>LittleEndian</Endianess>
+  </IntReg>
+  <IntReg Name="PayloadSizeReg">
+    <Address>208</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>Device</pPort><Sign>Unsigned</Sign><Endianess>LittleEndian</Endianess>
+  </IntReg>
+  <IntReg Name="PixelFormatReg">
+    <Address>216</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>Device</pPort><Sign>Unsigned</Sign><Endianess>LittleEndian</Endianess>
+  </IntReg>
+  <IntReg Name="AcquisitionModeReg">
+    <Address>224</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>Device</pPort><Sign>Unsigned</Sign><Endianess>LittleEndian</Endianess>
+  </IntReg>
+  <IntReg Name="AcquisitionStartReg">
+    <Address>232</Address><Length>8</Length><AccessMode>RW</AccessMode><pPort>Device</pPort><Cachable>NoCache</Cachable><Sign>Unsigned</Sign><Endianess>LittleEndian</Endianess>
+  </IntReg>
+  <IntReg Name="AcquisitionStopReg">
+    <Address>240</Address><Length>8</Length><AccessMode>RW</AccessMode><pPort>Device</pPort><Cachable>NoCache</Cachable><Sign>Unsigned</Sign><Endianess>LittleEndian</Endianess>
+  </IntReg>
+  <IntReg Name="TimingConfigured">
+    <Address>248</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>Device</pPort><Sign>Unsigned</Sign><Endianess>LittleEndian</Endianess>
+  </IntReg>
+</RegisterDescription>

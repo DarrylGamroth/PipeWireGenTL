@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RegisterDescription xmlns="http://www.genicam.org/GenApi/Version_1_1"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.genicam.org/GenApi/Version_1_1 http://www.genicam.org/GenApi/GenApiSchema_Version_1_1.xsd"
+    ModelName="pipewire_device_module" VendorName="PipeWireGenTL"
+    ToolTip="PipeWire GenTL device module" StandardNameSpace="None"
+    SchemaMajorVersion="1" SchemaMinorVersion="1" SchemaSubMinorVersion="0"
+    MajorVersion="0" MinorVersion="1" SubMinorVersion="0"
+    ProductGuid="BEF338F8-BFB1-4911-B7CC-E42617679E20"
+    VersionGuid="98BA78FA-3042-4685-AF00-6EA14FBD3EC5">
+  <Category Name="Root" NameSpace="Standard">
+    <ToolTip>Root of the GenTL Device module feature tree.</ToolTip>
+    <Visibility>Beginner</Visibility><ImposedAccessMode>RO</ImposedAccessMode>
+    <pFeature>DeviceInformation</pFeature><pFeature>StreamEnumeration</pFeature>
+  </Category>
+  <Category Name="DeviceInformation" NameSpace="Standard">
+    <ToolTip>Contains information about this GenTL Device module.</ToolTip>
+    <Visibility>Beginner</Visibility><ImposedAccessMode>RO</ImposedAccessMode>
+    <pFeature>DeviceID</pFeature><pFeature>DeviceSerialNumber</pFeature>
+    <pFeature>DeviceVendorName</pFeature><pFeature>DeviceModelName</pFeature>
+    <pFeature>DeviceType</pFeature><pFeature>DeviceDisplayName</pFeature>
+    <pFeature>DeviceTimestampFrequency</pFeature><pFeature>DeviceAccessStatus</pFeature>
+    <pFeature>DeviceChunkDataFormat</pFeature><pFeature>DeviceEventDataFormat</pFeature>
+  </Category>
+  <String Name="DeviceID" NameSpace="Standard"><ToolTip>Interface-wide identifier of this device.</ToolTip><Visibility>Expert</Visibility><pValue>DeviceIDReg</pValue></String>
+  <String Name="DeviceSerialNumber" NameSpace="Standard"><ToolTip>Serial number of the virtual camera.</ToolTip><Visibility>Expert</Visibility><pValue>DeviceSerialNumberReg</pValue></String>
+  <String Name="DeviceVendorName" NameSpace="Standard"><ToolTip>Vendor name of the virtual camera.</ToolTip><Visibility>Beginner</Visibility><pValue>DeviceVendorNameReg</pValue></String>
+  <String Name="DeviceModelName" NameSpace="Standard"><ToolTip>Model name of the virtual camera.</ToolTip><Visibility>Beginner</Visibility><pValue>DeviceModelNameReg</pValue></String>
+  <Enumeration Name="DeviceType" NameSpace="Standard">
+    <ToolTip>Transport layer type of this GenTL Device module.</ToolTip>
+    <Visibility>Expert</Visibility>
+    <ImposedAccessMode>RO</ImposedAccessMode><EnumEntry Name="Custom" NameSpace="Standard"><Value>1</Value></EnumEntry><pValue>DeviceTypeReg</pValue>
+  </Enumeration>
+  <String Name="DeviceDisplayName" NameSpace="Standard"><ToolTip>User-readable name of this GenTL Device module.</ToolTip><Visibility>Expert</Visibility><pValue>DeviceDisplayNameReg</pValue></String>
+  <Integer Name="DeviceTimestampFrequency" NameSpace="Standard"><ToolTip>Tick frequency of timestamps reported by this device.</ToolTip><Visibility>Beginner</Visibility><pValue>DeviceTimestampFrequencyReg</pValue></Integer>
+  <Enumeration Name="DeviceAccessStatus" NameSpace="Standard">
+    <ToolTip>Current access mode of this open GenTL Device module.</ToolTip>
+    <Visibility>Expert</Visibility>
+    <ImposedAccessMode>RO</ImposedAccessMode>
+    <EnumEntry Name="Unknown" NameSpace="Standard"><Value>0</Value></EnumEntry><EnumEntry Name="ReadWrite" NameSpace="Standard"><Value>1</Value></EnumEntry>
+    <EnumEntry Name="ReadOnly" NameSpace="Standard"><Value>2</Value></EnumEntry><EnumEntry Name="NoAccess" NameSpace="Standard"><Value>3</Value></EnumEntry>
+    <EnumEntry Name="Busy" NameSpace="Standard"><Value>4</Value></EnumEntry><EnumEntry Name="OpenReadWrite" NameSpace="Standard"><Value>5</Value></EnumEntry>
+    <EnumEntry Name="OpenReadOnly" NameSpace="Standard"><Value>6</Value></EnumEntry><pValue>DeviceAccessStatusReg</pValue>
+  </Enumeration>
+  <Enumeration Name="DeviceChunkDataFormat" NameSpace="Standard">
+    <ToolTip>Chunk-data format reported by this device.</ToolTip>
+    <Visibility>Expert</Visibility>
+    <ImposedAccessMode>RO</ImposedAccessMode><EnumEntry Name="None" NameSpace="Standard"><Value>0</Value></EnumEntry><pValue>DeviceChunkDataFormatReg</pValue>
+  </Enumeration>
+  <Enumeration Name="DeviceEventDataFormat" NameSpace="Standard">
+    <ToolTip>Remote-device event-data format reported by this device.</ToolTip>
+    <Visibility>Expert</Visibility>
+    <ImposedAccessMode>RO</ImposedAccessMode><EnumEntry Name="None" NameSpace="Standard"><Value>0</Value></EnumEntry><pValue>DeviceEventDataFormatReg</pValue>
+  </Enumeration>
+  <Category Name="StreamEnumeration" NameSpace="Standard">
+    <ToolTip>Contains controls for enumerating Data Stream modules.</ToolTip>
+    <Visibility>Beginner</Visibility><ImposedAccessMode>RO</ImposedAccessMode>
+    <pFeature>StreamSelector</pFeature><pFeature>StreamID</pFeature>
+  </Category>
+  <Integer Name="StreamSelector" NameSpace="Standard">
+    <ToolTip>Selects a Data Stream module exposed by this device.</ToolTip>
+    <Visibility>Beginner</Visibility>
+    <pValue>StreamSelectorReg</pValue><Min>0</Min><Max>0</Max><Inc>1</Inc><pSelected>StreamID</pSelected>
+  </Integer>
+  <String Name="StreamID" NameSpace="Standard"><ToolTip>Device-wide identifier of the selected Data Stream module.</ToolTip><Visibility>Beginner</Visibility><pValue>StreamIDReg</pValue></String>
+  <Port Name="DevicePort" NameSpace="Standard"><Visibility>Invisible</Visibility><ImposedAccessMode>RW</ImposedAccessMode></Port>
+  <StringReg Name="DeviceIDReg" NameSpace="Custom"><Address>0x0000</Address><Length>128</Length><AccessMode>RO</AccessMode><pPort>DevicePort</pPort></StringReg>
+  <StringReg Name="DeviceSerialNumberReg" NameSpace="Custom"><Address>0x0080</Address><Length>128</Length><AccessMode>RO</AccessMode><pPort>DevicePort</pPort></StringReg>
+  <StringReg Name="DeviceVendorNameReg" NameSpace="Custom"><Address>0x0100</Address><Length>128</Length><AccessMode>RO</AccessMode><pPort>DevicePort</pPort></StringReg>
+  <StringReg Name="DeviceModelNameReg" NameSpace="Custom"><Address>0x0180</Address><Length>128</Length><AccessMode>RO</AccessMode><pPort>DevicePort</pPort></StringReg>
+  <IntReg Name="DeviceTypeReg" NameSpace="Custom"><Address>0x0200</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>DevicePort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <StringReg Name="DeviceDisplayNameReg" NameSpace="Custom"><Address>0x0208</Address><Length>192</Length><AccessMode>RO</AccessMode><pPort>DevicePort</pPort></StringReg>
+  <IntReg Name="DeviceTimestampFrequencyReg" NameSpace="Custom"><Address>0x02c8</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>DevicePort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <IntReg Name="DeviceAccessStatusReg" NameSpace="Custom"><Address>0x02d0</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>DevicePort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <IntReg Name="DeviceChunkDataFormatReg" NameSpace="Custom"><Address>0x02d8</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>DevicePort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <IntReg Name="DeviceEventDataFormatReg" NameSpace="Custom"><Address>0x02e0</Address><Length>8</Length><AccessMode>RO</AccessMode><pPort>DevicePort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <IntReg Name="StreamSelectorReg" NameSpace="Custom"><Address>0x02e8</Address><Length>8</Length><AccessMode>RW</AccessMode><pPort>DevicePort</pPort><Endianess>LittleEndian</Endianess></IntReg>
+  <StringReg Name="StreamIDReg" NameSpace="Custom"><Address>0x02f0</Address><Length>128</Length><AccessMode>RO</AccessMode><pPort>DevicePort</pPort></StringReg>
+</RegisterDescription>

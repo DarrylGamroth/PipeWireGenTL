@@ -1,0 +1,13 @@
+#pragma once
+
+#include <string_view>
+
+namespace pipewire_gentl {
+
+inline constexpr std::string_view tl_xml = R"xml(@XML_tl@)xml";
+inline constexpr std::string_view interface_xml = R"xml(@XML_interface@)xml";
+inline constexpr std::string_view device_xml = R"xml(@XML_device@)xml";
+inline constexpr std::string_view stream_xml = R"xml(@XML_stream@)xml";
+inline constexpr std::string_view remote_xml = R"xml(@XML_remote@)xml";
+
+} // namespace pipewire_gentl
